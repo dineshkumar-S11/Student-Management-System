@@ -8,7 +8,7 @@ import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 
-const API = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000'
+const API = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:5000/api'
 
 const LoginForm = () => {
   const router = useRouter()
