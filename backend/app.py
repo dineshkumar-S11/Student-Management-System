@@ -61,18 +61,22 @@ FIELDS = [
 ]
 
 
+
 def db():
-    """Open a fresh MySQL connection using backend/.env settings."""
+    """Open a secure TiDB Cloud MySQL connection."""
     return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "127.0.0.1"),
-        port=int(os.getenv("DB_PORT", "3306")),
-        user=os.getenv("DB_USER", "root"),
+        host=os.getenv("DB_HOST"),
+        port=int(os.getenv("DB_PORT", "4000")),
+        user=os.getenv("DB_USER"),
         password=os.getenv("DB_PASSWORD", ""),
         database=os.getenv("DB_NAME", "student_management"),
-        connection_timeout=5,
+        connection_timeout=10,
         charset="utf8mb4",
         use_unicode=True,
+        ssl_verify_cert=True,
+        ssl_verify_identity=True,
     )
+
 
 
 def serialize(row):
