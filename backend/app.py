@@ -63,7 +63,6 @@ FIELDS = [
 
 
 def db():
-    """Open a secure TiDB Cloud MySQL connection."""
     return mysql.connector.connect(
         host=os.getenv("DB_HOST"),
         port=int(os.getenv("DB_PORT", "4000")),
@@ -73,10 +72,10 @@ def db():
         connection_timeout=10,
         charset="utf8mb4",
         use_unicode=True,
+        ssl_ca=os.getenv("DB_SSL_CA"),
         ssl_verify_cert=True,
         ssl_verify_identity=True,
     )
-
 
 
 def serialize(row):
