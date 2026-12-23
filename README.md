@@ -85,6 +85,17 @@ Displays student statistics, department information and recent registrations.
 - MySQL-compatible database
 - Git
 
+##  Project outputs
+
+### Student Registration
+![Student Registration](registration_page.png)
+
+### Admin Dashboard
+![Admin Dashboard](admin-dashboard.png)
+
+### All Students
+![All Students](all-students.png)
+
 ### Clone the repository
 
 ```bash
